@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "8080:80" # Access the game at http://localhost:8080
+    restart: always
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "3001:3001"
+    restart: always
+    environment:
+      # This variable should be provided, e.g., via a .env file
+      # For local testing, you can uncomment and set it here:
+      # TELEGRAM_BOT_TOKEN: "your_bot_token_here"
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}
